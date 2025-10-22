@@ -1,30 +1,36 @@
 #pragma once
-#include <stdint.h>
 #include <stdbool.h>
+#include <stdint.h>
 
-typedef struct { uint8_t bytes[32]; } Pubkey;
-
+/// Solana public key (32 bytes)
 typedef struct {
-  // read-only views into the loader-provided memory
-  uint8_t *data;
+  uint8_t bytes[32];
+} Pubkey;
+
+/// Raw account as serialized by Solana loader. Data follows this struct in memory.
+typedef struct {
+  uint8_t borrow_state;
+  uint8_t is_signer;
+  uint8_t is_writable;
+  uint8_t executable;
+  int32_t resize_delta;
+  Pubkey key;
+  Pubkey owner;
+  uint64_t lamports;
   uint64_t data_len;
+} Account;
 
-  Pubkey  *key;       // pointer into loader memory (zero-copy)
-  Pubkey  *owner;     // "
-  uint64_t *lamports; // "
-  uint64_t  rent_epoch;
-
-  bool is_signer;
-  bool is_writable;
-  bool executable;
+/// Zero-copy wrapper around raw account pointer
+typedef struct {
+  Account *raw;
 } AccountInfo;
 
-typedef uint64_t ProgramResult;       // 0 == success
+typedef uint64_t ProgramResult; // 0 == success
 
 typedef struct {
-  const Pubkey       *program_id;
-  const AccountInfo  *accounts;       // array of count accounts
-  uint64_t            accounts_len;
-  const uint8_t      *ix_data;
-  uint64_t            ix_data_len;
+  const Pubkey *program_id;
+  const AccountInfo *accounts; // array of count accounts
+  uint64_t accounts_len;
+  const uint8_t *ix_data;
+  uint64_t ix_data_len;
 } ProgramInput;

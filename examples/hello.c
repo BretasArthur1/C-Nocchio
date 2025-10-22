@@ -1,6 +1,6 @@
-#include "pinocchio_c/types.h"
-#include "pinocchio_c/syscalls.h"
-#include "pinocchio_c/entrypoint.h"
+#include "../include/pinocchio_c/types.h"
+#include "../include/pinocchio_c/syscalls.h"
+#include "../include/pinocchio_c/entrypoint.h"
 
 ProgramResult process_instruction(
   const Pubkey      *program_id,

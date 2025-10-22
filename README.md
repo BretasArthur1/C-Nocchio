@@ -80,12 +80,12 @@ That's it.
 
 ```
 include/pinocchio_c/
-  ├── types.h       - Pubkey, AccountInfo, basic types
-  ├── syscalls.h    - Solana syscalls (currently just logging)
-  └── entrypoint.h  - Entrypoint macro + deserializer
+  ├── types.h       - Pubkey, Account, AccountInfo structs
+  ├── syscalls.h    - Solana syscalls (logging)
+  └── entrypoint.h  - Entrypoint macro
 
 src/
-  └── entrypoint_deser.c - Input deserialization
+  └── entrypoint_deser.c - Zero-copy input deserializer
 
 examples/
   └── hello.c - Hello world example
